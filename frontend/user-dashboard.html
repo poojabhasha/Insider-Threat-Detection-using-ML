@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>InsiderShield — User Dashboard</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-brand">
+    <span class="brand-dot"></span>
+    InsiderShield
+  </div>
+  <div class="nav-links">
+    <a href="user-dashboard.html" class="nav-link active">Dashboard</a>
+    <a href="user-activity.html" class="nav-link">Activity</a>
+    <a href="user-threats.html" class="nav-link">Threats</a>
+  </div>
+  <div class="nav-right">
+    <span class="live-indicator"><span class="live-dot"></span>Live</span>
+    <div class="avatar" id="userAvatar">JD</div>
+    <span class="nav-username" id="navUsername">John Doe</span>
+    <button class="btn-sm" onclick="logout()">Sign out</button>
+  </div>
+</nav>
+
+<!-- MAIN -->
+<main class="main-content">
+  <div class="page-header">
+    <div>
+      <h1 id="greetHeading">Good morning, John</h1>
+      <p class="page-sub">Your workstation activity is being monitored in real time</p>
+    </div>
+    <div class="header-meta" id="clockDisplay"></div>
+  </div>
+
+  <!-- STAT CARDS -->
+  <div class="grid-4 mb-3">
+    <div class="stat-card">
+      <div class="stat-label">Risk Score</div>
+      <div class="stat-value" id="riskScore" style="color:#e24b4a">72</div>
+      <div class="risk-bar-wrap"><div class="risk-bar" id="riskBar" style="width:72%;background:#e24b4a"></div></div>
+      <div class="stat-sub">High risk — flagged</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Incidents Today</div>
+      <div class="stat-value" id="incidentCount">3</div>
+      <div class="stat-sub">Anomalies detected</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Files Accessed</div>
+      <div class="stat-value" id="fileCount">47</div>
+      <div class="stat-sub">Last 8 hours</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Login Sessions</div>
+      <div class="stat-value" id="sessionCount">3</div>
+      <div class="stat-sub">Active workstation</div>
+    </div>
+  </div>
+
+  <!-- CHARTS ROW -->
+  <div class="grid-2 mb-3">
+    <div class="card">
+      <h3 class="card-title">Behaviour Trend (last 24 h)</h3>
+      <div class="chart-wrap" style="height:200px">
+        <canvas id="behavChart" role="img" aria-label="Behaviour score trend over 24 hours"></canvas>
+      </div>
+    </div>
+    <div class="card">
+      <h3 class="card-title">Activity Breakdown</h3>
+      <div class="chart-wrap" style="height:200px">
+        <canvas id="activityPie" role="img" aria-label="Activity type breakdown"></canvas>
+      </div>
+      <div class="chart-legend" id="pieLegend"></div>
+    </div>
+  </div>
+
+  <!-- RECENT EVENTS -->
+  <div class="card">
+    <h3 class="card-title">Recent Threat Events</h3>
+    <div id="recentEvents"></div>
+  </div>
+</main>
+
+<script src="js/auth.js"></script>
+<script src="js/data.js"></script>
+<script src="js/user-dashboard.js"></script>
+</body>
+</html>

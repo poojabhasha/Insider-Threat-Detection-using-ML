@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>InsiderShield — Threat Analysis</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-brand"><span class="brand-dot"></span>InsiderShield</div>
+  <div class="nav-links">
+    <a href="user-dashboard.html" class="nav-link">Dashboard</a>
+    <a href="user-activity.html" class="nav-link">Activity</a>
+    <a href="user-threats.html" class="nav-link active">Threats</a>
+  </div>
+  <div class="nav-right">
+    <span class="live-indicator"><span class="live-dot"></span>Live</span>
+    <div class="avatar" id="userAvatar">JD</div>
+    <span class="nav-username" id="navUsername">John Doe</span>
+    <button class="btn-sm" onclick="logout()">Sign out</button>
+  </div>
+</nav>
+
+<main class="main-content">
+  <div class="page-header">
+    <div>
+      <h1>Threat Analysis</h1>
+      <p class="page-sub">ML-powered anomaly detection results</p>
+    </div>
+  </div>
+
+  <div class="grid-3 mb-3">
+    <div class="card center-card">
+      <h3 class="card-title">Risk Score Gauge</h3>
+      <div class="chart-wrap" style="height:150px">
+        <canvas id="riskGauge" role="img" aria-label="Risk score gauge chart"></canvas>
+      </div>
+      <div id="riskLabel" class="gauge-label"></div>
+    </div>
+    <div class="card">
+      <h3 class="card-title">Detection Method</h3>
+      <div class="chart-wrap" style="height:150px">
+        <canvas id="detectionChart" role="img" aria-label="Detection method breakdown"></canvas>
+      </div>
+      <div class="chart-legend" id="detLegend"></div>
+    </div>
+    <div class="card">
+      <h3 class="card-title">ML Model Accuracy</h3>
+      <div id="modelAccWrap"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 class="card-title">Detected Anomalies</h3>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Time</th>
+            <th>Event type</th>
+            <th>Details</th>
+            <th>Model</th>
+            <th>Severity</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="anomalyBody"></tbody>
+      </table>
+    </div>
+  </div>
+</main>
+
+<script src="js/auth.js"></script>
+<script src="js/data.js"></script>
+<script src="js/user-threats.js"></script>
+</body>
+</html>

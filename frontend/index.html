@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>InsiderShield — Login</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="auth-body">
+  <div class="auth-wrap">
+    <div class="auth-card">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span class="brand-name">InsiderShield</span>
+      </div>
+      <p class="auth-sub">Real-Time Insider Threat Detection System</p>
+
+      <div class="role-toggle">
+        <button class="role-btn active" id="btnUser" onclick="setRole('user')">User Login</button>
+        <button class="role-btn" id="btnAdmin" onclick="setRole('admin')">Admin Login</button>
+      </div>
+
+      <form id="loginForm" onsubmit="doLogin(event)">
+        <div class="field">
+          <label>Username</label>
+          <input type="text" id="username" placeholder="Enter username" required />
+        </div>
+        <div class="field">
+          <label>Password</label>
+          <input type="password" id="password" placeholder="Enter password" required />
+        </div>
+        <div id="loginError" class="alert alert-error" style="display:none"></div>
+        <button type="submit" class="btn-primary">Sign In</button>
+      </form>
+
+      <div class="demo-hint">
+        <b>Demo credentials</b><br/>
+        User: <code>user / user123</code> &nbsp;|&nbsp; Admin: <code>admin / admin123</code>
+      </div>
+    </div>
+  </div>
+  <script src="js/auth.js"></script>
+</body>
+</html>

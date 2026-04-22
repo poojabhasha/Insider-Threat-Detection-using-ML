@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>InsiderShield — Reports</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+
+<nav class="navbar navbar-admin">
+  <div class="nav-brand"><span class="brand-dot"></span>InsiderShield <span class="admin-badge">Admin</span></div>
+  <div class="nav-links">
+    <a href="admin-dashboard.html" class="nav-link">Overview</a>
+    <a href="admin-users.html" class="nav-link">Users</a>
+    <a href="admin-threats.html" class="nav-link">Threats</a>
+    <a href="admin-reports.html" class="nav-link active">Reports</a>
+  </div>
+  <div class="nav-right">
+    <div class="avatar avatar-admin">AD</div>
+    <span class="nav-username">Administrator</span>
+    <button class="btn-sm" onclick="logout()">Sign out</button>
+  </div>
+</nav>
+
+<main class="main-content">
+  <div class="page-header">
+    <div>
+      <h1>Reports & Exports</h1>
+      <p class="page-sub">Generate and download Excel threat reports for the organization</p>
+    </div>
+  </div>
+
+  <div class="grid-2 mb-3">
+
+    <div class="card report-card">
+      <div class="report-icon">&#128196;</div>
+      <h3>Full Threat Report</h3>
+      <p class="report-desc">All users, risk scores, incidents and detailed threat events — 3 sheets.</p>
+      <ul class="report-sheets">
+        <li>Sheet 1 — User Risk Summary</li>
+        <li>Sheet 2 — Threat Details</li>
+        <li>Sheet 3 — Department Summary</li>
+      </ul>
+      <button class="btn-export full-w" onclick="exportFullReport()">&#8595; Download Full Report (.xlsx)</button>
+    </div>
+
+    <div class="card report-card">
+      <div class="report-icon">&#128202;</div>
+      <h3>User Risk Summary</h3>
+      <p class="report-desc">Risk scores, incident counts and status for all monitored employees.</p>
+      <ul class="report-sheets">
+        <li>Sheet 1 — User Risk Summary</li>
+      </ul>
+      <button class="btn-export full-w" onclick="exportUserRisk()">&#8595; Download User Risk (.xlsx)</button>
+    </div>
+
+    <div class="card report-card">
+      <div class="report-icon">&#128680;</div>
+      <h3>High-Risk Incidents</h3>
+      <p class="report-desc">Filtered list of all high-severity threat events only.</p>
+      <ul class="report-sheets">
+        <li>Sheet 1 — High-severity events</li>
+        <li>Sheet 2 — Flagged users</li>
+      </ul>
+      <button class="btn-export full-w" onclick="exportHighRisk()">&#8595; Download High-Risk (.xlsx)</button>
+    </div>
+
+    <div class="card report-card">
+      <div class="report-icon">&#127970;</div>
+      <h3>Department Report</h3>
+      <p class="report-desc">Incident counts and avg risk scores broken down by department.</p>
+      <ul class="report-sheets">
+        <li>Sheet 1 — Department summary</li>
+        <li>Sheet 2 — Per-department incidents</li>
+      </ul>
+      <button class="btn-export full-w" onclick="exportDeptReport()">&#8595; Download Dept Report (.xlsx)</button>
+    </div>
+
+  </div>
+
+  <div class="card">
+    <h3 class="card-title">Export history</h3>
+    <div id="exportHistory">
+      <p style="color:var(--text-muted);font-size:13px;padding:8px 0">No exports yet this session.</p>
+    </div>
+  </div>
+</main>
+
+<script src="js/auth.js"></script>
+<script src="js/data.js"></script>
+<script src="js/admin-reports.js"></script>
+</body>
+</html>

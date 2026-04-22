@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>InsiderShield — Admin Panel</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+
+<nav class="navbar navbar-admin">
+  <div class="nav-brand"><span class="brand-dot"></span>InsiderShield <span class="admin-badge">Admin</span></div>
+  <div class="nav-links">
+    <a href="admin-dashboard.html" class="nav-link active">Overview</a>
+    <a href="admin-users.html" class="nav-link">Users</a>
+    <a href="admin-threats.html" class="nav-link">Threats</a>
+    <a href="admin-reports.html" class="nav-link">Reports</a>
+  </div>
+  <div class="nav-right">
+    <span class="live-indicator"><span class="live-dot"></span>Live</span>
+    <div class="avatar avatar-admin">AD</div>
+    <span class="nav-username">Administrator</span>
+    <button class="btn-sm" onclick="logout()">Sign out</button>
+  </div>
+</nav>
+
+<main class="main-content">
+  <div class="page-header">
+    <div>
+      <h1>Organization Overview</h1>
+      <p class="page-sub">Real-time insider threat monitoring across all departments</p>
+    </div>
+    <div id="clockDisplay" class="header-meta"></div>
+  </div>
+
+  <div class="grid-4 mb-3" id="adminStats"></div>
+
+  <div class="grid-2 mb-3">
+    <div class="card">
+      <h3 class="card-title">Organization Risk Heatmap (live)</h3>
+      <div class="chart-wrap" style="height:220px">
+        <canvas id="orgRiskChart" role="img" aria-label="Organization risk scores over time for top users"></canvas>
+      </div>
+      <div class="chart-legend" id="orgLegend"></div>
+    </div>
+    <div class="card">
+      <h3 class="card-title">Incidents by Department</h3>
+      <div class="chart-wrap" style="height:220px">
+        <canvas id="deptChart" role="img" aria-label="Incidents per department bar chart"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid-2 mb-3">
+    <div class="card">
+      <h3 class="card-title">Risk distribution</h3>
+      <div class="chart-wrap" style="height:200px">
+        <canvas id="riskDistChart" role="img" aria-label="Users grouped by risk level"></canvas>
+      </div>
+    </div>
+    <div class="card">
+      <h3 class="card-title">Alert types (24 h)</h3>
+      <div class="chart-wrap" style="height:200px">
+        <canvas id="alertTypeChart" role="img" aria-label="Types of alerts in last 24 hours"></canvas>
+      </div>
+      <div class="chart-legend" id="alertLegend"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header-row">
+      <h3 class="card-title mb-0">Top risk users</h3>
+      <a href="admin-users.html" class="link-muted">View all users →</a>
+    </div>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr><th>User</th><th>Department</th><th>Risk score</th><th>Incidents</th><th>Status</th><th>Last active</th></tr>
+        </thead>
+        <tbody id="topUsersTable"></tbody>
+      </table>
+    </div>
+  </div>
+</main>
+
+<script src="js/auth.js"></script>
+<script src="js/data.js"></script>
+<script src="js/admin-dashboard.js"></script>
+</body>
+</html>
